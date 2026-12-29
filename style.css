@@ -1,0 +1,149 @@
+:root{--page:#F7F7FA;--surface:#fff;--text:#171521;--muted:#62606B;--accent:#6D4AFF;--border:#DDD9E5;--shadow:0 8px 24px rgba(23,21,33,.06);--radius:16px;--width:1100px}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--page);color:var(--text);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+.site-header,.site-footer{background:#fff;border-color:var(--border)}
+
+.site-header{border-bottom:1px solid var(--border)}
+
+.header-inner,.container,.footer-inner{width:min(var(--width),calc(100% - 40px));margin:auto}
+
+.header-inner{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+
+.brand{color:var(--text);font-size:1.08rem;font-weight:750}
+
+.home-link{font-weight:650}
+
+main{padding:54px 0 76px;min-height:calc(100vh - 150px)}h1,h2,h3{line-height:1.2;letter-spacing:-.035em}h1{font-size:clamp(2.25rem,5vw,3.7rem);margin:.35rem 0 1rem}h2{font-size:clamp(1.5rem,3vw,2rem);margin:0 0 1rem}h3{font-size:1.15rem;margin:0 0 .4rem}p{margin:0 0 1rem}
+
+.eyebrow{color:var(--accent);text-transform:uppercase;letter-spacing:.12em;font-size:.76rem;font-weight:750}.lead{max-width:720px;color:var(--muted);font-size:1.12rem}
+
+.note,.meta{color:var(--muted);font-size:.9rem}
+
+.hero{display:grid;grid-template-columns:180px 1fr;align-items:center;gap:36px;margin-bottom:64px}
+
+/* Portrait photo styles for the hero section. Displays a circular portrait with a shadow. */
+
+.portrait-photo {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    flex-shrink: 0;
+}
+
+.portrait-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    display: block;
+}
+
+.card-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+
+.card,.content-card,.timeline-item,.document-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+
+.card{min-height:170px;padding:24px;color:var(--text);display:flex;flex-direction:column;justify-content:space-between;transition:transform .18s,border-color .18s}
+
+.card:hover{transform:translateY(-3px);border-color:var(--accent);text-decoration:none}
+
+.card p{color:var(--muted);margin:10px 0 0;font-size:.94rem}.card-arrow{color:var(--accent);font-weight:700;margin-top:18px}
+
+.content-card{padding:26px;margin:0 0 18px}
+
+.timeline{border-left:2px solid var(--border);margin-left:8px;padding-left:26px}
+
+.timeline-item{padding:22px 24px;margin-bottom:20px;position:relative}
+
+.timeline-item:before{content:"";position:absolute;width:12px;height:12px;background:var(--accent);border:4px solid var(--page);border-radius:50%;left:-35px;top:25px}
+
+.tag-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.tag{background:#F0EDFF;color:#4930B8;border-radius:999px;padding:5px 11px;font-size:.82rem;font-weight:650}
+
+.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+
+.project-card{overflow:hidden}
+
+/* Project image styles for the project cards. Ensures that images fit within the card and maintain aspect ratio. */
+
+.project-image {
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+    background: #ECEAF2;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+}
+
+/* PDF preview styles for displaying embedded PDF documents. Ensures that the iframe fits within the container and maintains a consistent height. */
+
+.pdf-preview {
+    width: 100%;
+    height: 500px;
+    margin: 16px 0;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.pdf-preview iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+}
+
+/* Placeholder styles for PDF documents. Provides a dashed border and muted background to indicate that the PDF is not yet available. */
+
+.pdf-placeholder {
+    min-height: 180px;
+    background: #F1F0F5;
+    color: var(--muted);
+    display: grid;
+    place-items: center;
+    text-align: center;
+    padding: 20px;
+    border: 1px dashed #BDB7CC;
+    border-radius: 10px;
+    margin: 16px 0;
+}
+
+.project-body{padding:22px}
+
+.document-card{padding:22px;margin-bottom:18px}
+
+.button-link{display:inline-block;background:var(--accent);color:white;border-radius:9px;padding:10px 16px;font-weight:700}
+
+.button-link:hover{background:#5738D4;color:white;text-decoration:none}
+
+.site-footer{border-top:1px solid var(--border)}
+
+.footer-inner{min-height:76px;display:flex;justify-content:space-between;align-items:center;gap:18px;color:var(--muted);font-size:.9rem}
+
+.footer-links{display:flex;gap:18px;flex-wrap:wrap}
+
+/* Company/school heading styles for work and school pages. Displays the logo to the left of the company/school name. */
+.company-heading {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+
+.company-heading img {
+    width: 180px;
+    height: 90px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+@media(max-width:800px){.card-grid,.project-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+@media(max-width:600px){.header-inner,.container,.footer-inner{width:calc(100% - 30px)}main{padding:38px 0 54px}.hero{grid-template-columns:1fr;gap:22px;margin-bottom:44px}.portrait-placeholder{width:132px}.card-grid,.project-grid{grid-template-columns:1fr}.content-card{padding:20px}.footer-inner{padding:18px 0;align-items:flex-start;flex-direction:column}}
